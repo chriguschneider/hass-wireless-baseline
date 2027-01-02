@@ -307,8 +307,10 @@ device is updated until it is* (and the same for one that hangs).
   device that has no other check (`offline` off, no Health yet). When it ends,
   such a device has no Health again rather than an `ok` of which nothing else
   is known.
-- **It ends** with an install (also by hand), a newer version, a skipped
-  version, or when the device is set to *Manual*. An update that waits, is due
+- **It ends** with an install (also by hand), a newer version (not while the
+  attempt still runs, as for `hangs` and `not_back`), a skipped version, or when
+  the device is set to *Manual*. Its message goes then, without an *OK again*.
+  An update that waits, is due
   or is *Manual* is never a problem.
 - **Level:** `dead_parrot.set_check` with `check: update` and `level`
   (`critical` sends at once, `off` hides it and changes nothing about

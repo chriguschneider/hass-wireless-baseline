@@ -327,9 +327,10 @@ wieder da ist* (und dasselbe für eines, das hängt).
   einem Gerät ohne andere Prüfung (`offline` aus, noch kein Health). Wenn es
   endet, hat ein solches Gerät wieder kein Health, statt eines `ok`, von dem
   sonst nichts bekannt ist.
-- **Es endet** mit einer Installation (auch von Hand), einer neueren Version,
+- **Es endet** mit einer Installation (auch von Hand), einer neueren Version
+  (nicht, solange der Versuch noch läuft, wie bei `hangs` und `not_back`),
   einer übersprungenen Version oder wenn das Gerät auf *Von Hand* gestellt
-  wird. Ein Update, das wartet, fällig ist oder von Hand geht, ist nie ein
+  wird. Die Meldung verschwindet dann, ohne «Wieder gut». Ein Update, das wartet, fällig ist oder von Hand geht, ist nie ein
   Problem.
 - **Stufe:** `dead_parrot.set_check` mit `check: update` und `level`
   (`critical` sendet sofort, `off` blendet es aus und ändert nichts an
@@ -839,7 +840,12 @@ Der Weg in fünf Schritten; dieselbe Anleitung steht auf Englisch in
    nichts Weiteres wird installiert. Weiter geht es, wenn Sie das Update von
    Hand installieren, das Gerät auf *Von Hand* stellen oder die Version
    überspringen; das fehlgeschlagene Gerät wird sonst nach 24 Stunden wieder
-   versucht.
+   versucht, höchstens dreimal mit derselben Version. Nach dem dritten
+   Fehlversuch hilft Warten nicht mehr: Alles bleibt angehalten, bis Sie eines
+   davon tun oder eine neuere Version kommt. *Ausführen* im Menü der Automation
+   überspringt deren Bedingungen und installiert auch ausserhalb des
+   Zeitfensters; was fällig ist und dass nur eines aufs Mal läuft, entscheidet
+   weiterhin Dead Parrot.
 5. **Wie lange es dauert.** Eines nach dem anderen, schnelle Geräte zuerst; ein
    Gerät an Thread braucht Stunden. Nichts unterbricht eine laufende
    Installation, auch nicht das Ende des Zeitfensters (09:00 bis 21:00, wenn Sie

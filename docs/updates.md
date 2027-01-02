@@ -47,7 +47,8 @@ A switch that you made to show as a lock or a valve with Home Assistant's helper
 Home Assistant copies blueprints only from its own integrations, so this one is
 imported once by its address:
 `https://github.com/chriguschneider/hass-dead-parrot/blob/master/blueprints/automation/dead_parrot/install_updates.yaml`.
-Then *Settings → Automations → Create automation → Install due updates*. It
+Then *Settings → Automations → Create automation → Dead Parrot: install due
+updates*. It
 needs no input: no update *starts* before 09:00 or after 21:00 (one that runs is
 not stopped), and the sensor is `sensor.dead_parrot_next_update`.
 
@@ -71,10 +72,17 @@ To go on, do one of these:
 - install the update by hand (or let the device finish),
 - set the device to *Manual*,
 - skip the version in its `update` entity,
-- or wait: the failed device is tried again after 24 hours, and not any more
-  after three failed attempts with one version.
+- or wait: a device whose update failed is tried again after 24 hours, three
+  times at most with one version. One that is not back goes on by itself when
+  it is there again with the update.
 
-The sensor leaves `stopped` then, and the next update is handed out.
+The sensor leaves `stopped` then, and the next update is handed out. **After the
+third failed attempt waiting does not help any more:** everything stays stopped
+until you do one of the first three, or a newer version comes.
+
+*Run* in the menu of the automation skips its conditions, as for every
+automation in Home Assistant: it also installs outside the time window. What
+Dead Parrot decides (what is due, one at a time) still holds.
 
 ## 5. How long it takes
 

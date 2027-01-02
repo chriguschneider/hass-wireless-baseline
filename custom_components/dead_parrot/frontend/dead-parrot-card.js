@@ -10,7 +10,7 @@
 // says (ADR-0005) and calls dead_parrot.accept. It opens only when a
 // group has a device: what nobody can act on is a number in the closed line.
 
-export const CARD_VERSION = '0.1.0-beta.5';
+export const CARD_VERSION = '0.1.0-beta.6';
 export const CARD_TAG = 'dead-parrot-card';
 export const DEFAULT_ENTITY = 'sensor.dead_parrot_incidents';
 

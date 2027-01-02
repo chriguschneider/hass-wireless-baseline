@@ -6,7 +6,7 @@ from datetime import timedelta
 
 DOMAIN = "dead_parrot"
 # Keep in sync with manifest.json (guarded by tests/test_metadata.py).
-VERSION = "0.1.0-beta.5"
+VERSION = "0.1.0-beta.6"
 
 # How often every device is compared with its usual level. The daily history
 # is read once a day and the 24-hour mean once an hour; see coordinator.py.

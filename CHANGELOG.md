@@ -9,14 +9,24 @@ release notes.
 
 ## [Unreleased]
 
-### Added
+## [v0.1.0-beta.6] — 2027-01-02
 
-- **Updates on the device page.** A group has `select.dead_parrot_<group>_updates` and `number.dead_parrot_<group>_update_waiting_time` (0 to 60 days), a device that could be installed automatically `select.<device>_updates`: *Automatic* or *Manual*, everything starts as *Manual*. They show the same as `dead_parrot.set_check` with `check: update`, for administrators only. Locks, garage doors and gates, valves, thermostats, bridges and network equipment have none. Nothing is installed by Dead Parrot itself. *Requires restart.*
-- **Updates one at a time, for your own automation.** `dead_parrot.take_update` hands out the next due update: its `update` entity, device, name and versions. Whoever takes it must install it, for example with `update.install`; Dead Parrot installs nothing. Nothing more is handed out while an install runs (also one you started by hand), in the first ten minutes after a start, or after a failure: then `sensor.dead_parrot_next_update` says `stopped` with its reason until the device has the update, is tried again a day later, or you install it by hand, skip the version or set the device to *Manual*. With everything on *Manual* nothing is ever handed out. *Requires restart.*
-- **Updates on the page of a group.** *Setup → Groups → group* has the lists *Updates* (*Manual* or *Automatic*) and, when automatic, *Update waiting time*, like *When offline*; a group without a device that could be installed automatically says why it is by hand. The list of groups says *updates automatic*. Nothing is installed without the automation from the blueprint. *Requires restart.*
-- **A failed update is a problem in the daily summary.** An automatic update that failed three times in a row, or whose device did not come back or hangs, is the new check `update`: *failed 3 times to update*, or *not back after an update, no further device is updated until it is*. It is `daily` by default, so nothing is sent at once; `dead_parrot.set_check` with `check: update` and `level` changes that (`critical` sends at once, `off` hides it), and `dead_parrot.mute` accepts `update`. It is listed only while it is a problem, also on a device without any other check, and ends with an install, a newer or skipped version, or when the device is set to *Manual*. The page in the sidebar shows it in *Today* with the same words. *Requires restart.*
+![On the left the list of groups under Setup on a phone, where Wi-Fi and Matter say updates automatic; on the right the page of the Wi-Fi group with Updates set to Automatic and an update waiting time of 7 days.](https://raw.githubusercontent.com/chriguschneider/hass-dead-parrot/master/docs/images/page-updates.png)
 
-- **A blueprint that installs the due updates, and a guide.** Import `blueprints/automation/dead_parrot/install_updates.yaml` by its address: every five minutes, between 09:00 and 21:00, it asks Dead Parrot for the next update and installs it with `update.install`; it contains no rule. `docs/updates.md` (and the German guide) explain the way from the dry run to automatic, what is never automatic, what a failure does and how long it takes. Nothing is installed until you import it. *No restart needed: nothing in the integration changed.*
+**Dead Parrot can now update your devices, one at a time.** Set Wi-Fi to *Automatic*, add the automation from the blueprint, and an update that is a week old goes to one plug after the other. If one fails, the others wait. Everything starts as *Manual*, and locks, garage doors, gates, valves and thermostats are never automatic.
+
+**This is a beta** for testers: choose *Include pre-releases* in the ⋮ menu.
+
+**What you need to do:** restart Home Assistant after updating, then reload the browser or the app. For automatic updates, follow [the guide](https://github.com/chriguschneider/hass-dead-parrot/blob/master/docs/updates.md).
+
+### Details
+
+#### Added
+
+- **A blueprint that installs.** Import *Dead Parrot: install due updates* once and make an automation from it: between 09:00 and 21:00 it installs what Dead Parrot says is due. [The guide](https://github.com/chriguschneider/hass-dead-parrot/blob/master/docs/updates.md) goes from a dry run to automatic. *Requires restart.*
+- **A failed update is a problem.** After three failed attempts, or at once when a device does not come back or hangs during its update, it is on *Today* and in the next daily summary, and can be muted. *Requires restart.*
+- **Automatic or manual, for a group or a device.** *Setup → Groups* has *Updates* and *Update waiting time* (7 days at first) for every group with a device that can be updated safely; the device pages in Home Assistant have the same. Bridges, network equipment, locks, garage doors, gates, valves, thermostats and water heaters have no such setting. *Requires restart.*
+- **One at a time, also for your own automation.** `dead_parrot.take_update` hands out the next due update, and nothing more while an install runs (also one you started by hand), in the first ten minutes after a start, or after a failure. `sensor.dead_parrot_next_update` now says `running` and `stopped`, with the reason. A failed device is tried again a day later, three times at most. *Requires restart.*
 
 ## [v0.1.0-beta.5] — 2027-01-02
 
@@ -198,7 +208,8 @@ release notes.
 - **Guides** in English (README and the pages under `docs/`) and German (`docs/de/anleitung.md`), plus `examples/dashboard.yaml`, a Markdown card listing open incidents. `dead_parrot.get_devices` returns every watched device with its health and checks. Entity ids are English in every language, so the guides fit a German Home Assistant too.
 - **Diagnostics** show counts and numbers per radio, without any name.
 
-[Unreleased]: https://github.com/chriguschneider/hass-dead-parrot/compare/v0.1.0-beta.5...HEAD
+[Unreleased]: https://github.com/chriguschneider/hass-dead-parrot/compare/v0.1.0-beta.6...HEAD
+[v0.1.0-beta.6]: https://github.com/chriguschneider/hass-dead-parrot/releases/tag/v0.1.0-beta.6
 [v0.1.0-beta.5]: https://github.com/chriguschneider/hass-dead-parrot/releases/tag/v0.1.0-beta.5
 [v0.1.0-beta.4]: https://github.com/chriguschneider/hass-dead-parrot/releases/tag/v0.1.0-beta.4
 [v0.1.0-beta.3]: https://github.com/chriguschneider/hass-dead-parrot/releases/tag/v0.1.0-beta.3

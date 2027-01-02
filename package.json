@@ -1,6 +1,6 @@
 {
   "name": "hass-dead-parrot-card-tests",
-  "version": "0.1.0-beta.5",
+  "version": "0.1.0-beta.6",
   "private": true,
   "description": "Tests for the card and the page bundled in custom_components/dead_parrot/frontend/. Nothing here is built or shipped.",
   "type": "module",
